@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="16.0" xmlns="http://javafx.com/javafx/25"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.equipmentcare.controller.TechnicianController">
+
+    <HBox alignment="CENTER_LEFT" spacing="12.0">
+        <VBox spacing="2.0">
+            <Label styleClass="page-title" text="Technician Management" />
+            <Label styleClass="page-subtitle" text="Register technicians and manage availability for maintenance assignments" />
+        </VBox>
+        <Region HBox.hgrow="ALWAYS" />
+        <Button onAction="#handleRefresh" styleClass="btn-secondary" text="Refresh" />
+    </HBox>
+
+    <HBox spacing="16.0" VBox.vgrow="ALWAYS">
+        <VBox spacing="10.0" styleClass="card" HBox.hgrow="ALWAYS">
+            <Label styleClass="section-title" text="Registered Technicians" />
+            <TableView fx:id="techniciansTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="idCol" prefWidth="55.0" text="ID" />
+                    <TableColumn fx:id="nameCol" prefWidth="180.0" text="Full Name" />
+                    <TableColumn fx:id="specializationCol" prefWidth="170.0" text="Specialization" />
+                    <TableColumn fx:id="phoneCol" prefWidth="135.0" text="Phone Number" />
+                    <TableColumn fx:id="availabilityCol" prefWidth="120.0" text="Availability" />
+                </columns>
+            </TableView>
+        </VBox>
+
+        <VBox prefWidth="330.0" minWidth="310.0" spacing="12.0" styleClass="card">
+            <Label styleClass="section-title" text="Technician Details" />
+
+            <VBox spacing="4.0">
+                <Label styleClass="form-label" text="Full Name *" />
+                <TextField fx:id="fullNameField" promptText="e.g., Alex Mwangi" />
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label styleClass="form-label" text="Specialization *" />
+                <TextField fx:id="specializationField" promptText="e.g., Electrical, IT Hardware, HVAC" />
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label styleClass="form-label" text="Phone Number *" />
+                <TextField fx:id="phoneField" promptText="e.g., +254 712 345 678" />
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label styleClass="form-label" text="Availability Status *" />
+                <ComboBox fx:id="availabilityCombo" maxWidth="Infinity" />
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <HBox spacing="8.0">
+                <Button maxWidth="Infinity" onAction="#handleAdd" styleClass="btn-success" text="Add Technician" HBox.hgrow="ALWAYS" />
+                <Button maxWidth="Infinity" onAction="#handleUpdate" styleClass="btn-primary" text="Update" HBox.hgrow="ALWAYS" />
+            </HBox>
+            <HBox spacing="8.0">
+                <Button maxWidth="Infinity" onAction="#handleDelete" styleClass="btn-danger" text="Delete" HBox.hgrow="ALWAYS" />
+                <Button maxWidth="Infinity" onAction="#handleClear" styleClass="btn-secondary" text="Clear Form" HBox.hgrow="ALWAYS" />
+            </HBox>
+        </VBox>
+    </HBox>
+</VBox>

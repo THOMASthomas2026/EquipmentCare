@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="16.0" xmlns="http://javafx.com/javafx/25"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.equipmentcare.controller.MaintenanceController">
+
+    <HBox alignment="CENTER_LEFT" spacing="12.0">
+        <VBox spacing="2.0">
+            <Label styleClass="page-title" text="Maintenance Requests" />
+            <Label styleClass="page-subtitle" text="Log repair issues, assign technicians, and track resolution progress" />
+        </VBox>
+        <Region HBox.hgrow="ALWAYS" />
+        <Label styleClass="form-label" text="Filter Status:" />
+        <ComboBox fx:id="statusFilterCombo" prefWidth="150.0" />
+        <Button onAction="#handleRefresh" styleClass="btn-secondary" text="Refresh" />
+    </HBox>
+
+    <HBox spacing="16.0" VBox.vgrow="ALWAYS">
+        <VBox spacing="12.0" HBox.hgrow="ALWAYS">
+            <VBox spacing="8.0" styleClass="card" VBox.vgrow="ALWAYS">
+                <Label styleClass="section-title" text="Requests Queue" />
+                <TableView fx:id="requestsTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="idCol" prefWidth="45.0" text="ID" />
+                        <TableColumn fx:id="equipmentCol" prefWidth="145.0" text="Equipment" />
+                        <TableColumn fx:id="problemCol" prefWidth="185.0" text="Problem Description" />
+                        <TableColumn fx:id="priorityCol" prefWidth="75.0" text="Priority" />
+                        <TableColumn fx:id="dateCol" prefWidth="90.0" text="Date" />
+                        <TableColumn fx:id="submittedByCol" prefWidth="115.0" text="Submitted By" />
+                        <TableColumn fx:id="technicianCol" prefWidth="120.0" text="Technician" />
+                        <TableColumn fx:id="statusCol" prefWidth="95.0" text="Status" />
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <VBox prefHeight="170.0" spacing="8.0" styleClass="card">
+                <Label styleClass="section-title" text="Repair History for Selected Request" />
+                <TableView fx:id="recordsTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="recIdCol" prefWidth="50.0" text="ID" />
+                        <TableColumn fx:id="recTechnicianCol" prefWidth="140.0" text="Technician" />
+                        <TableColumn fx:id="recActionCol" prefWidth="300.0" text="Action Taken" />
+                        <TableColumn fx:id="recDateCol" prefWidth="105.0" text="Completed" />
+                        <TableColumn fx:id="recCostCol" prefWidth="85.0" text="Cost" />
+                    </columns>
+                </TableView>
+            </VBox>
+        </VBox>
+
+        <VBox prefWidth="340.0" minWidth="320.0" spacing="10.0" styleClass="card">
+            <Label styleClass="section-title" text="Request &amp; Assignment Details" />
+
+            <VBox spacing="4.0">
+                <Label styleClass="form-label" text="Equipment *" />
+                <ComboBox fx:id="equipmentCombo" maxWidth="Infinity" promptText="Select equipment" />
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label styleClass="form-label" text="Problem Description *" />
+                <TextArea fx:id="problemArea" prefRowCount="3" wrapText="true"
+                          promptText="Describe the fault or maintenance needed..." />
+            </VBox>
+
+            <HBox spacing="8.0">
+                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                    <Label styleClass="form-label" text="Priority *" />
+                    <ComboBox fx:id="priorityCombo" maxWidth="Infinity" />
+                </VBox>
+                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                    <Label styleClass="form-label" text="Request Date *" />
+                    <DatePicker fx:id="requestDatePicker" maxWidth="Infinity" />
+                </VBox>
+            </HBox>
+
+            <VBox spacing="4.0">
+                <Label styleClass="form-label" text="Assigned Technician" />
+                <ComboBox fx:id="technicianCombo" maxWidth="Infinity" promptText="Optional - assign technician" />
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label styleClass="form-label" text="Status *" />
+                <ComboBox fx:id="statusCombo" maxWidth="Infinity" />
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label styleClass="form-label" text="Repair Action Note (Optional)" />
+                <TextField fx:id="actionTakenField" promptText="Logged as repair record when entered" />
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label styleClass="form-label" text="Repair Cost (Optional)" />
+                <TextField fx:id="repairCostField" promptText="0.00" />
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <HBox spacing="8.0">
+                <Button maxWidth="Infinity" onAction="#handleCreate" styleClass="btn-success" text="Create Request" HBox.hgrow="ALWAYS" />
+                <Button maxWidth="Infinity" onAction="#handleUpdate" styleClass="btn-primary" text="Update" HBox.hgrow="ALWAYS" />
+            </HBox>
+            <HBox spacing="8.0">
+                <Button maxWidth="Infinity" onAction="#handleDelete" styleClass="btn-danger" text="Delete" HBox.hgrow="ALWAYS" />
+                <Button maxWidth="Infinity" onAction="#handleClear" styleClass="btn-secondary" text="Clear Form" HBox.hgrow="ALWAYS" />
+            </HBox>
+        </VBox>
+    </HBox>
+</VBox>

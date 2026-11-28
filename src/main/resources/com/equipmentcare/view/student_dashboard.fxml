@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.equipmentcare.controller.StudentDashboardController">
+
+    <left>
+        <VBox prefWidth="230.0" spacing="8.0" styleClass="sidebar">
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <StackPane fx:id="sidebarLogoContainer" prefHeight="40.0" prefWidth="40.0" />
+                <VBox spacing="1.0">
+                    <Label styleClass="brand-title" text="EquipmentCare" />
+                    <Label styleClass="brand-subtitle" text="Student Portal" />
+                </VBox>
+            </HBox>
+
+            <Region prefHeight="8.0" />
+            <Region styleClass="sidebar-divider" />
+            <Region prefHeight="8.0" />
+
+            <Button fx:id="navOverviewBtn" maxWidth="Infinity" onAction="#showOverview"
+                    styleClass="nav-button, nav-button-active" text="Dashboard" />
+            <Button fx:id="navEquipmentBtn" maxWidth="Infinity" onAction="#showEquipment"
+                    styleClass="nav-button" text="Available Equipment" />
+            <Button fx:id="navSubmitBtn" maxWidth="Infinity" onAction="#showSubmitRequest"
+                    styleClass="nav-button" text="Submit Request" />
+            <Button fx:id="navMyRequestsBtn" maxWidth="Infinity" onAction="#showMyRequests"
+                    styleClass="nav-button" text="My Requests" />
+
+            <Region VBox.vgrow="ALWAYS" />
+            <Region styleClass="sidebar-divider" />
+            <Label fx:id="signedInUserLabel" styleClass="sidebar-user" text="Student" />
+            <Label styleClass="sidebar-footer" text="Role: STUDENT" />
+            <Button maxWidth="Infinity" onAction="#handleLogout" styleClass="logout-button" text="Logout" />
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area">
+            <!-- 1. Student Overview -->
+            <VBox fx:id="overviewPane" spacing="18.0">
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                    <VBox spacing="2.0">
+                        <Label styleClass="page-title" text="Student Maintenance Portal" />
+                        <Label styleClass="page-subtitle"
+                               text="Report faulty equipment and track the status of your maintenance requests" />
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Button onAction="#refreshAll" styleClass="btn-secondary" text="Refresh" />
+                </HBox>
+
+                <HBox spacing="14.0">
+                    <VBox spacing="6.0" styleClass="stat-card, stat-card-amber" HBox.hgrow="ALWAYS">
+                        <Label styleClass="stat-label" text="MY PENDING REQUESTS" />
+                        <Label fx:id="pendingCountLabel" styleClass="stat-value" text="0" />
+                        <Label styleClass="stat-hint" text="Awaiting technician assignment" />
+                    </VBox>
+
+                    <VBox spacing="6.0" styleClass="stat-card, stat-card-teal" HBox.hgrow="ALWAYS">
+                        <Label styleClass="stat-label" text="IN PROGRESS / ASSIGNED" />
+                        <Label fx:id="activeCountLabel" styleClass="stat-value" text="0" />
+                        <Label styleClass="stat-hint" text="Being serviced by technician" />
+                    </VBox>
+
+                    <VBox spacing="6.0" styleClass="stat-card, stat-card-green" HBox.hgrow="ALWAYS">
+                        <Label styleClass="stat-label" text="MY RESOLVED REQUESTS" />
+                        <Label fx:id="resolvedCountLabel" styleClass="stat-value" text="0" />
+                        <Label styleClass="stat-hint" text="Completed repairs" />
+                    </VBox>
+                </HBox>
+
+                <HBox spacing="10.0">
+                    <Button onAction="#showSubmitRequest" styleClass="btn-primary" text="Submit Maintenance Request" />
+                    <Button onAction="#showEquipment" styleClass="btn-secondary" text="Browse Equipment" />
+                    <Button onAction="#showMyRequests" styleClass="btn-secondary" text="View All My Requests" />
+                </HBox>
+
+                <VBox spacing="10.0" styleClass="card" VBox.vgrow="ALWAYS">
+                    <Label styleClass="section-title" text="My Recent Submitted Requests" />
+                    <TableView fx:id="overviewRequestsTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="ovIdCol" prefWidth="55.0" text="ID" />
+                            <TableColumn fx:id="ovEquipCol" prefWidth="180.0" text="Equipment" />
+                            <TableColumn fx:id="ovProblemCol" prefWidth="250.0" text="Problem" />
+                            <TableColumn fx:id="ovPriorityCol" prefWidth="85.0" text="Priority" />
+                            <TableColumn fx:id="ovDateCol" prefWidth="100.0" text="Date" />
+                            <TableColumn fx:id="ovTechCol" prefWidth="140.0" text="Technician" />
+                            <TableColumn fx:id="ovStatusCol" prefWidth="100.0" text="Status" />
+                        </columns>
+                    </TableView>
+                </VBox>
+            </VBox>
+
+            <!-- 2. Available Equipment (Read-Only) -->
+            <VBox fx:id="equipmentPane" managed="false" spacing="16.0" visible="false">
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                    <VBox spacing="2.0">
+                        <Label styleClass="page-title" text="Available Institutional Equipment" />
+                        <Label styleClass="page-subtitle"
+                               text="Browse registered equipment and select an item to report a problem" />
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <TextField fx:id="equipmentSearchField" prefWidth="240.0" promptText="Search name or serial..." />
+                    <Button onAction="#handleEquipmentSearch" styleClass="btn-primary" text="Search" />
+                    <Button onAction="#handleClearEquipmentSearch" styleClass="btn-secondary" text="Reset" />
+                </HBox>
+
+                <VBox spacing="12.0" styleClass="card" VBox.vgrow="ALWAYS">
+                    <TableView fx:id="equipmentTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="eqIdCol" prefWidth="45.0" text="ID" />
+                            <TableColumn fx:id="eqNameCol" prefWidth="170.0" text="Equipment Name" />
+                            <TableColumn fx:id="eqCategoryCol" prefWidth="130.0" text="Category" />
+                            <TableColumn fx:id="eqSerialCol" prefWidth="130.0" text="Serial No." />
+                            <TableColumn fx:id="eqLocationCol" prefWidth="140.0" text="Location" />
+                            <TableColumn fx:id="eqConditionCol" prefWidth="95.0" text="Condition" />
+                            <TableColumn fx:id="eqStatusCol" prefWidth="120.0" text="Status" />
+                        </columns>
+                    </TableView>
+                    <HBox alignment="CENTER_RIGHT">
+                        <Button onAction="#handleReportSelectedEquipment" styleClass="btn-primary"
+                                text="Report Issue for Selected Equipment" />
+                    </HBox>
+                </VBox>
+            </VBox>
+
+            <!-- 3. Submit Maintenance Request -->
+            <VBox fx:id="submitPane" managed="false" spacing="16.0" visible="false">
+                <VBox spacing="2.0">
+                    <Label styleClass="page-title" text="Submit Maintenance Request" />
+                    <Label styleClass="page-subtitle"
+                           text="Report a fault so an administrator can assign a technician" />
+                </VBox>
+
+                <VBox maxWidth="620.0" spacing="14.0" styleClass="card">
+                    <VBox spacing="5.0">
+                        <Label styleClass="form-label" text="Equipment *" />
+                        <ComboBox fx:id="requestEquipmentCombo" maxWidth="Infinity" promptText="Select equipment with issue" />
+                    </VBox>
+
+                    <VBox spacing="5.0">
+                        <Label styleClass="form-label" text="Problem Description *" />
+                        <TextArea fx:id="problemArea" prefRowCount="4" wrapText="true"
+                                  promptText="Describe the issue clearly (e.g., error message, power issue, damaged part)..." />
+                    </VBox>
+
+                    <VBox spacing="5.0">
+                        <Label styleClass="form-label" text="Priority *" />
+                        <ComboBox fx:id="priorityCombo" maxWidth="240.0" />
+                    </VBox>
+
+                    <HBox spacing="10.0">
+                        <Button onAction="#handleSubmitRequest" styleClass="btn-success" text="Submit Request" />
+                        <Button onAction="#handleClearSubmitForm" styleClass="btn-secondary" text="Clear" />
+                    </HBox>
+                </VBox>
+            </VBox>
+
+            <!-- 4. My Requests & History -->
+            <VBox fx:id="requestsPane" managed="false" spacing="14.0" visible="false">
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                    <VBox spacing="2.0">
+                        <Label styleClass="page-title" text="My Maintenance Requests" />
+                        <Label styleClass="page-subtitle"
+                               text="Track status and technician updates for requests you submitted" />
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label styleClass="form-label" text="Filter Status:" />
+                    <ComboBox fx:id="statusFilterCombo" prefWidth="150.0" />
+                    <Button onAction="#refreshAll" styleClass="btn-secondary" text="Refresh" />
+                </HBox>
+
+                <VBox spacing="10.0" styleClass="card" VBox.vgrow="ALWAYS">
+                    <TableView fx:id="myRequestsTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="reqIdCol" prefWidth="50.0" text="ID" />
+                            <TableColumn fx:id="reqEquipCol" prefWidth="165.0" text="Equipment" />
+                            <TableColumn fx:id="reqProblemCol" prefWidth="240.0" text="Problem Description" />
+                            <TableColumn fx:id="reqPriorityCol" prefWidth="85.0" text="Priority" />
+                            <TableColumn fx:id="reqDateCol" prefWidth="100.0" text="Submitted" />
+                            <TableColumn fx:id="reqTechCol" prefWidth="145.0" text="Assigned Technician" />
+                            <TableColumn fx:id="reqStatusCol" prefWidth="105.0" text="Status" />
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <VBox prefHeight="160.0" spacing="8.0" styleClass="card">
+                    <Label styleClass="section-title" text="Repair Updates for Selected Request" />
+                    <TableView fx:id="myRequestRecordsTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="recTechCol" prefWidth="160.0" text="Technician" />
+                            <TableColumn fx:id="recActionCol" prefWidth="360.0" text="Work Performed" />
+                            <TableColumn fx:id="recDateCol" prefWidth="120.0" text="Completed Date" />
+                        </columns>
+                    </TableView>
+                </VBox>
+            </VBox>
+        </StackPane>
+    </center>
+</BorderPane>

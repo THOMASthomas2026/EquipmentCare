@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="16.0" xmlns="http://javafx.com/javafx/25"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.equipmentcare.controller.UserController">
+
+    <HBox alignment="CENTER_LEFT" spacing="12.0">
+        <VBox spacing="2.0">
+            <Label styleClass="page-title" text="User &amp; Role Management" />
+            <Label styleClass="page-subtitle"
+                   text="Create, update, enable, or disable Administrator, Technician, and Student accounts" />
+        </VBox>
+        <Region HBox.hgrow="ALWAYS" />
+        <Button onAction="#handleRefresh" styleClass="btn-secondary" text="Refresh" />
+    </HBox>
+
+    <HBox spacing="16.0" VBox.vgrow="ALWAYS">
+        <VBox spacing="10.0" styleClass="card" HBox.hgrow="ALWAYS">
+            <Label styleClass="section-title" text="Registered Accounts" />
+            <TableView fx:id="usersTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="idCol" prefWidth="45.0" text="ID" />
+                    <TableColumn fx:id="fullNameCol" prefWidth="150.0" text="Full Name" />
+                    <TableColumn fx:id="usernameCol" prefWidth="120.0" text="Username" />
+                    <TableColumn fx:id="roleCol" prefWidth="110.0" text="Role" />
+                    <TableColumn fx:id="technicianCol" prefWidth="150.0" text="Linked Technician" />
+                    <TableColumn fx:id="statusCol" prefWidth="95.0" text="Status" />
+                </columns>
+            </TableView>
+        </VBox>
+
+        <VBox prefWidth="340.0" minWidth="320.0" spacing="11.0" styleClass="card">
+            <Label styleClass="section-title" text="Account Details" />
+
+            <VBox spacing="4.0">
+                <Label styleClass="form-label" text="Full Name *" />
+                <TextField fx:id="fullNameField" promptText="e.g., Mary Wambui" />
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label styleClass="form-label" text="Username *" />
+                <TextField fx:id="usernameField" promptText="e.g., mwambui" />
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label styleClass="form-label" text="Password (leave blank on update to keep)" />
+                <PasswordField fx:id="passwordField" promptText="Minimum 4 characters" />
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label styleClass="form-label" text="Role *" />
+                <ComboBox fx:id="roleCombo" maxWidth="Infinity" />
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label styleClass="form-label" text="Linked Technician Profile (Technician role)" />
+                <ComboBox fx:id="technicianCombo" maxWidth="Infinity" promptText="Select technician profile" />
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label styleClass="form-label" text="Account Status *" />
+                <ComboBox fx:id="statusCombo" maxWidth="Infinity" />
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <HBox spacing="8.0">
+                <Button maxWidth="Infinity" onAction="#handleAdd" styleClass="btn-success" text="Create User" HBox.hgrow="ALWAYS" />
+                <Button maxWidth="Infinity" onAction="#handleUpdate" styleClass="btn-primary" text="Update" HBox.hgrow="ALWAYS" />
+            </HBox>
+            <HBox spacing="8.0">
+                <Button maxWidth="Infinity" onAction="#handleToggleStatus" styleClass="btn-danger" text="Enable / Disable" HBox.hgrow="ALWAYS" />
+                <Button maxWidth="Infinity" onAction="#handleClear" styleClass="btn-secondary" text="Clear Form" HBox.hgrow="ALWAYS" />
+            </HBox>
+        </VBox>
+    </HBox>
+</VBox>

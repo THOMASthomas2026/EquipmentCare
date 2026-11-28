@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane styleClass="login-backdrop"
+           xmlns="http://javafx.com/javafx/25"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.equipmentcare.controller.LoginController">
+
+    <HBox maxHeight="560.0" maxWidth="920.0" prefHeight="540.0" prefWidth="900.0" styleClass="login-shell">
+        <!-- Left Branding / Engineering Panel -->
+        <VBox prefWidth="410.0" minWidth="380.0" spacing="18.0" styleClass="login-brand-panel">
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <Region styleClass="login-accent-pill" />
+                <Label styleClass="login-badge-text" text="ASSET OPERATIONS SUITE" />
+            </HBox>
+
+            <Region prefHeight="8.0" />
+
+            <StackPane fx:id="logoContainer" alignment="CENTER_LEFT" maxWidth="92.0" prefHeight="90.0" />
+
+            <VBox spacing="6.0">
+                <Label styleClass="login-brand-title" text="EquipmentCare" />
+                <Label styleClass="login-brand-subtitle" wrapText="true"
+                       text="Equipment Maintenance and Repair Management System" />
+            </VBox>
+
+            <Region styleClass="login-divider" />
+
+            <VBox spacing="10.0">
+                <Label styleClass="login-feature-item" text="• Track institutional equipment inventory and status" />
+                <Label styleClass="login-feature-item" text="• Log maintenance requests and repair history" />
+                <Label styleClass="login-feature-item" text="• Assign technicians and monitor workload" />
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <Label styleClass="login-brand-footer" text="EquipmentCare Desktop • SQLite Local Storage" />
+        </VBox>
+
+        <!-- Right Sign-In Form Panel -->
+        <VBox alignment="CENTER_LEFT" spacing="16.0" styleClass="login-form-panel" HBox.hgrow="ALWAYS">
+            <VBox spacing="4.0">
+                <Label styleClass="login-form-title" text="Sign In" />
+                <Label styleClass="page-subtitle" wrapText="true"
+                       text="Authenticate to open the EquipmentCare operations dashboard" />
+            </VBox>
+
+            <VBox spacing="6.0">
+                <Label styleClass="form-label" text="Username" />
+                <TextField fx:id="usernameField" prefHeight="40.0" promptText="Enter username" styleClass="login-input" />
+            </VBox>
+
+            <VBox spacing="6.0">
+                <Label styleClass="form-label" text="Password" />
+                <HBox alignment="CENTER_LEFT" spacing="8.0">
+                    <StackPane HBox.hgrow="ALWAYS">
+                        <PasswordField fx:id="passwordField" prefHeight="40.0"
+                                       promptText="Enter password" styleClass="login-input" />
+                        <TextField fx:id="visiblePasswordField" managed="false" prefHeight="40.0"
+                                   promptText="Enter password" styleClass="login-input" visible="false" />
+                    </StackPane>
+                    <ToggleButton fx:id="togglePasswordBtn" onAction="#handleTogglePassword"
+                                  prefHeight="40.0" prefWidth="68.0" styleClass="btn-toggle-password" text="Show" />
+                </HBox>
+            </VBox>
+
+            <Label fx:id="errorLabel" managed="false" styleClass="login-error-label" visible="false" wrapText="true" />
+
+            <Button fx:id="loginButton" defaultButton="true" maxWidth="Infinity" onAction="#handleLogin"
+                    prefHeight="42.0" styleClass="btn-login" text="Sign In " />
+
+        </VBox>
+    </HBox>
+</StackPane>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="16.0" xmlns="http://javafx.com/javafx/25"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.equipmentcare.controller.ReportsController">
+
+    <HBox alignment="CENTER_LEFT" spacing="12.0">
+        <VBox spacing="2.0">
+            <Label styleClass="page-title" text="Maintenance Reports &amp; Repair History" />
+            <Label styleClass="page-subtitle"
+                   text="Operational summary across equipment, requests, user accounts, and completed repairs" />
+        </VBox>
+        <Region HBox.hgrow="ALWAYS" />
+        <Button onAction="#handleRefresh" styleClass="btn-secondary" text="Refresh Report" />
+    </HBox>
+
+    <HBox spacing="14.0">
+        <VBox spacing="6.0" styleClass="stat-card, stat-card-blue" HBox.hgrow="ALWAYS">
+            <Label styleClass="stat-label" text="EQUIPMENT SUMMARY" />
+            <Label fx:id="equipmentTotalLabel" styleClass="stat-value" text="0" />
+            <Label fx:id="equipmentBreakdownLabel" styleClass="stat-hint" text="0 Operational • 0 Maintenance" />
+        </VBox>
+
+        <VBox spacing="6.0" styleClass="stat-card, stat-card-amber" HBox.hgrow="ALWAYS">
+            <Label styleClass="stat-label" text="MAINTENANCE REQUESTS" />
+            <Label fx:id="requestsTotalLabel" styleClass="stat-value" text="0" />
+            <Label fx:id="requestsBreakdownLabel" styleClass="stat-hint" text="0 Open • 0 Resolved" />
+        </VBox>
+
+        <VBox spacing="6.0" styleClass="stat-card, stat-card-teal" HBox.hgrow="ALWAYS">
+            <Label styleClass="stat-label" text="HIGH / CRITICAL PRIORITY" />
+            <Label fx:id="urgentRequestsLabel" styleClass="stat-value" text="0" />
+            <Label fx:id="userAccountsSummaryLabel" styleClass="stat-hint" text="0 Registered Users" />
+        </VBox>
+
+        <VBox spacing="6.0" styleClass="stat-card, stat-card-green" HBox.hgrow="ALWAYS">
+            <Label styleClass="stat-label" text="LOGGED REPAIR COST" />
+            <Label fx:id="totalCostLabel" styleClass="stat-value" text="0.00" />
+            <Label fx:id="repairRecordsCountLabel" styleClass="stat-hint" text="0 Completed Repair Logs" />
+        </VBox>
+    </HBox>
+
+    <VBox spacing="10.0" styleClass="card" VBox.vgrow="ALWAYS">
+        <Label styleClass="section-title" text="All Maintenance &amp; Repair Records" />
+        <TableView fx:id="recordsTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="idCol" prefWidth="50.0" text="ID" />
+                <TableColumn fx:id="requestIdCol" prefWidth="75.0" text="Req #" />
+                <TableColumn fx:id="equipmentCol" prefWidth="170.0" text="Equipment" />
+                <TableColumn fx:id="technicianCol" prefWidth="150.0" text="Technician" />
+                <TableColumn fx:id="actionCol" prefWidth="280.0" text="Action Taken" />
+                <TableColumn fx:id="dateCol" prefWidth="105.0" text="Completed" />
+                <TableColumn fx:id="costCol" prefWidth="90.0" text="Cost" />
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>
