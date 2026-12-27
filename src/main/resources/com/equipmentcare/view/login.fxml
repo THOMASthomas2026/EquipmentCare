@@ -22,6 +22,7 @@
                 <Region styleClass="login-accent-pill" />
                 <Label styleClass="login-badge-text" text="ASSET OPERATIONS SUITE" />
             </HBox>
+            
 
             <Region prefHeight="8.0" />
 
