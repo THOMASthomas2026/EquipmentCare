@@ -55,7 +55,7 @@ public class MainApp extends Application {
      */
     public static void showLogin() {
         setRoot("/com/equipmentcare/view/login.fxml",
-                "EquipmentCare - Sign In");
+                "SIT EquipmentCare - Sign In");
     }
 
     /**
@@ -63,18 +63,18 @@ public class MainApp extends Application {
      */
     public static void showDashboard() {
         if (!AuthService.isAuthenticated()) {
-            showError("Access Denied", "Please sign in to access EquipmentCare.");
+            showError("Access Denied", "Please sign in to access SIT EquipmentCare.");
             showLogin();
             return;
         }
         Role role = AuthService.getCurrentRole();
         switch (role) {
             case ADMIN -> setRoot("/com/equipmentcare/view/dashboard.fxml",
-                    "EquipmentCare - Administrator Dashboard");
+                    "SIT EquipmentCare - Administrator Dashboard");
             case TECHNICIAN -> setRoot("/com/equipmentcare/view/technician_dashboard.fxml",
-                    "EquipmentCare - Technician Workspace");
+                    "SIT EquipmentCare - Technician Workspace");
             case STUDENT -> setRoot("/com/equipmentcare/view/student_dashboard.fxml",
-                    "EquipmentCare - Student Maintenance Portal");
+                    "SIT EquipmentCare - Student Maintenance Portal");
             default -> {
                 showError("Access Denied", "Unsupported user role.");
                 logout();
