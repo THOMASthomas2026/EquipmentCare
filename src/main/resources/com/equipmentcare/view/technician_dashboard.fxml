@@ -22,7 +22,7 @@
             <HBox alignment="CENTER_LEFT" spacing="10.0">
                 <StackPane fx:id="sidebarLogoContainer" prefHeight="40.0" prefWidth="40.0" />
                 <VBox spacing="1.0">
-                    <Label styleClass="brand-title" text="EquipmentCare" />
+                    <Label styleClass="brand-title" text="SIT EquipmentCare" />
                     <Label styleClass="brand-subtitle" text="Technician Portal" />
                 </VBox>
             </HBox>

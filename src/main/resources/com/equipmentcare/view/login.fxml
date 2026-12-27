@@ -29,7 +29,7 @@
             <StackPane fx:id="logoContainer" alignment="CENTER_LEFT" maxWidth="92.0" prefHeight="90.0" />
 
             <VBox spacing="6.0">
-                <Label styleClass="login-brand-title" text="EquipmentCare" />
+                <Label styleClass="login-brand-title" text="SIT EquipmentCare" />
                 <Label styleClass="login-brand-subtitle" wrapText="true"
                        text="Equipment Maintenance and Repair Management System" />
             </VBox>
@@ -44,7 +44,7 @@
 
             <Region VBox.vgrow="ALWAYS" />
 
-            <Label styleClass="login-brand-footer" text="EquipmentCare Desktop • SQLite Local Storage" />
+            <Label styleClass="login-brand-footer" text="SIT EquipmentCare Desktop • SQLite Local Storage" />
         </VBox>
 
         <!-- Right Sign-In Form Panel -->
@@ -52,7 +52,7 @@
             <VBox spacing="4.0">
                 <Label styleClass="login-form-title" text="Sign In" />
                 <Label styleClass="page-subtitle" wrapText="true"
-                       text="Authenticate to open the EquipmentCare operations dashboard" />
+                       text="Authenticate to open the SIT EquipmentCare operations dashboard" />
             </VBox>
 
             <VBox spacing="6.0">
