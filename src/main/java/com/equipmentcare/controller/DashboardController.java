@@ -128,7 +128,7 @@ public class DashboardController {
     public void handleLogout() {
         boolean confirmed = MainApp.showConfirmation(
                 "Confirm Logout",
-                "Are you sure you want to log out of EquipmentCare?"
+                "Are you sure you want to log out of SIT EquipmentCare?"
         );
         if (confirmed) {
             MainApp.logout();

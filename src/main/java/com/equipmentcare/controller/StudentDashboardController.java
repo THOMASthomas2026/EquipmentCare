@@ -215,7 +215,7 @@ public class StudentDashboardController {
 
     @FXML
     public void handleLogout() {
-        if (MainApp.showConfirmation("Confirm Logout", "Are you sure you want to log out of EquipmentCare?")) {
+        if (MainApp.showConfirmation("Confirm Logout", "Are you sure you want to log out of SIT EquipmentCare?")) {
             MainApp.logout();
         }
     }
