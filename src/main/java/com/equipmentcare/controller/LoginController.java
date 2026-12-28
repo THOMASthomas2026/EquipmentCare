@@ -65,7 +65,6 @@ public class LoginController {
         } catch (IllegalArgumentException e) {
             showError(e.getMessage());
         } catch (SQLException e) {
-            e.printStackTrace();
             showError("Database error. Please try again later.");
         }
     }
