@@ -42,7 +42,10 @@
 
             <Region VBox.vgrow="ALWAYS" />
             <Region styleClass="sidebar-divider" />
-            <Label fx:id="signedInUserLabel" styleClass="sidebar-user" text="Student" />
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+                <StackPane fx:id="sidebarAvatarContainer" prefHeight="34.0" prefWidth="34.0" />
+                <Label fx:id="signedInUserLabel" styleClass="sidebar-user" text="Student" />
+            </HBox>
             <Label styleClass="sidebar-footer" text="Role: STUDENT" />
             <Button maxWidth="Infinity" onAction="#handleLogout" styleClass="logout-button" text="Logout" />
         </VBox>

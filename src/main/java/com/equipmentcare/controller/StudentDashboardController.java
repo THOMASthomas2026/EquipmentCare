@@ -9,6 +9,7 @@ import com.equipmentcare.model.User;
 import com.equipmentcare.service.AccessControlService;
 import com.equipmentcare.service.EquipmentService;
 import com.equipmentcare.service.MaintenanceService;
+import com.equipmentcare.util.AvatarAssets;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -33,6 +34,7 @@ import java.util.List;
 public class StudentDashboardController {
 
     @FXML private StackPane sidebarLogoContainer;
+    @FXML private StackPane sidebarAvatarContainer;
     @FXML private Button navOverviewBtn;
     @FXML private Button navEquipmentBtn;
     @FXML private Button navSubmitBtn;
@@ -97,6 +99,7 @@ public class StudentDashboardController {
             sidebarLogoContainer.getChildren().setAll(MainApp.createBrandLogo(38));
         }
         signedInUserLabel.setText(student.getFullName() + " (" + student.getUsername() + ")");
+        sidebarAvatarContainer.getChildren().setAll(AvatarAssets.createAvatar(student.getFullName(), 34));
 
         configureTables();
         configureForms();
