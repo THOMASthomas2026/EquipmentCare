@@ -1,0 +1,7 @@
+Real demo portrait assets bundled for offline avatar rendering.
+
+Source: Random User Generator (https://randomuser.me/)
+The service documents these portrait endpoints and its copyright notice states that the photos were
+hand picked from the authorized UI Faces section.
+
+These are generic demo portraits. User-uploaded photos remain the source of truth when available.
