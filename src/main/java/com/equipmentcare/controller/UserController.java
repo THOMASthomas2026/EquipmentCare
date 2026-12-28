@@ -7,6 +7,7 @@ import com.equipmentcare.model.User;
 import com.equipmentcare.service.AccessControlService;
 import com.equipmentcare.service.TechnicianService;
 import com.equipmentcare.service.UserService;
+import com.equipmentcare.util.AvatarAssets;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -15,6 +16,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TextField;
 import javafx.util.StringConverter;
 
@@ -28,6 +30,7 @@ import java.util.List;
 public class UserController {
 
     @FXML private TableView<User> usersTable;
+    @FXML private TableColumn<User, User> avatarCol;
     @FXML private TableColumn<User, Number> idCol;
     @FXML private TableColumn<User, String> fullNameCol;
     @FXML private TableColumn<User, String> usernameCol;
@@ -49,6 +52,14 @@ public class UserController {
     public void initialize() {
         AccessControlService.requireAdmin();
 
+        avatarCol.setCellValueFactory(cell -> new javafx.beans.property.SimpleObjectProperty<>(cell.getValue()));
+        avatarCol.setCellFactory(col -> new TableCell<>() {
+            @Override
+            protected void updateItem(User item, boolean empty) {
+                super.updateItem(item, empty);
+                setGraphic(empty || item == null ? null : AvatarAssets.createAvatar(item.getFullName(), 28));
+            }
+        });
         idCol.setCellValueFactory(cell -> cell.getValue().idProperty());
         fullNameCol.setCellValueFactory(cell -> cell.getValue().fullNameProperty());
         usernameCol.setCellValueFactory(cell -> cell.getValue().usernameProperty());

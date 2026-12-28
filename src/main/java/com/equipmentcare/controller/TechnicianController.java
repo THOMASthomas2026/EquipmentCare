@@ -4,11 +4,13 @@ import com.equipmentcare.MainApp;
 import com.equipmentcare.model.Technician;
 import com.equipmentcare.service.AccessControlService;
 import com.equipmentcare.service.TechnicianService;
+import com.equipmentcare.util.AvatarAssets;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
@@ -21,6 +23,7 @@ import java.util.List;
 public class TechnicianController {
 
     @FXML private TableView<Technician> techniciansTable;
+    @FXML private TableColumn<Technician, Technician> avatarCol;
     @FXML private TableColumn<Technician, Number> idCol;
     @FXML private TableColumn<Technician, String> nameCol;
     @FXML private TableColumn<Technician, String> specializationCol;
@@ -37,6 +40,14 @@ public class TechnicianController {
     @FXML
     public void initialize() {
         AccessControlService.requireAdmin();
+        avatarCol.setCellValueFactory(cell -> new javafx.beans.property.SimpleObjectProperty<>(cell.getValue()));
+        avatarCol.setCellFactory(col -> new TableCell<>() {
+            @Override
+            protected void updateItem(Technician item, boolean empty) {
+                super.updateItem(item, empty);
+                setGraphic(empty || item == null ? null : AvatarAssets.createAvatar(item.getFullName(), 28));
+            }
+        });
         idCol.setCellValueFactory(cell -> cell.getValue().idProperty());
         nameCol.setCellValueFactory(cell -> cell.getValue().fullNameProperty());
         specializationCol.setCellValueFactory(cell -> cell.getValue().specializationProperty());

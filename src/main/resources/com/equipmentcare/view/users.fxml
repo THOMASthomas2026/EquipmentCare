@@ -30,6 +30,7 @@
             <Label styleClass="section-title" text="Registered Accounts" />
             <TableView fx:id="usersTable" VBox.vgrow="ALWAYS">
                 <columns>
+                    <TableColumn fx:id="avatarCol" prefWidth="48.0" text="" />
                     <TableColumn fx:id="idCol" prefWidth="45.0" text="ID" />
                     <TableColumn fx:id="fullNameCol" prefWidth="150.0" text="Full Name" />
                     <TableColumn fx:id="usernameCol" prefWidth="120.0" text="Username" />

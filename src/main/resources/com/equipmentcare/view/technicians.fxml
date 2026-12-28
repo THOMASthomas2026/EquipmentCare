@@ -28,6 +28,7 @@
             <Label styleClass="section-title" text="Registered Technicians" />
             <TableView fx:id="techniciansTable" VBox.vgrow="ALWAYS">
                 <columns>
+                    <TableColumn fx:id="avatarCol" prefWidth="48.0" text="" />
                     <TableColumn fx:id="idCol" prefWidth="55.0" text="ID" />
                     <TableColumn fx:id="nameCol" prefWidth="180.0" text="Full Name" />
                     <TableColumn fx:id="specializationCol" prefWidth="170.0" text="Specialization" />
